@@ -476,10 +476,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7f86c097def06c4aab8921d4d8351c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DungeonManager
-  bounds: 25
+  xz_bounds: 25
+  y_bounds: 10
   floor: {fileID: 7454327463428475860, guid: 05b3f2d29512af04d8445525279fb8fa, type: 3}
-  wall: {fileID: 5627278696897101010, guid: 2ded04ad88bcfa14f94a8709ed6aa0fd, type: 3}
+  wall_floor: {fileID: 5627278696897101010, guid: 2ded04ad88bcfa14f94a8709ed6aa0fd, type: 3}
+  wall_ceiling: {fileID: 5627278696897101010, guid: 629b00cc0d1d41c4bb933c7e61bb66fa, type: 3}
   ceiling: {fileID: 7454327463428475860, guid: bbc7e6a87fbfb4f48afe6aefc9dfc3e0, type: 3}
+  corner_floor: {fileID: 731777227269509653, guid: 4a08e6292b91c9449b83805dea737d2a, type: 3}
+  corner_ceiling: {fileID: 731777227269509653, guid: bc018b689102c8f468ac941cb46908c5, type: 3}
   room_count: 12
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

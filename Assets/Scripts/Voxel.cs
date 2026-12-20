@@ -2,7 +2,10 @@ using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 public enum VOXEL_TYPE {
     NONE,
-    WALL,
+    WALL_FLOOR,
+    WALL_CEILING,
+    CORNER_FLOOR,
+    CORNER_CEILING,
     FLOOR,
     CEILING,
     DOOR

@@ -3,26 +3,26 @@ using UnityEngine;
 
 public class VoxelGrid {
     const float VOXEL_SIZE = 4; 
-    public int Bounds { get => bounds; private set => bounds = value; }
-    public List<Vector3Int> Doors { get => doors; private set => doors = value; }
+    public Vector3Int Bounds { get => bounds; private set => bounds = value; }
+    public List<Vector3Int> RoomCenter { get => roomCenter; private set => roomCenter = value; }
 
-    int bounds;
+    Vector3Int bounds;
     Voxel[] grid;
-    List<Vector3Int> doors;
-    public VoxelGrid (int bounds) {
-        this.bounds = bounds;
-        grid = new Voxel[bounds*bounds*bounds];
-        doors = new List<Vector3Int>();
+    List<Vector3Int> roomCenter;
+    public VoxelGrid (int xz_bounds, int y_bounds) {
+        this.bounds = new Vector3Int(xz_bounds, y_bounds, xz_bounds);
+        grid = new Voxel[xz_bounds*y_bounds*xz_bounds];
     }
 
     public void GenerateRoom(int roomCount) {
+        roomCenter = new List<Vector3Int>(roomCount);
         for (int i = 0; i < roomCount; i++) {
             RoomGenerator.GenerateRoom(this, 50);
         }
     }
 
     int GetIndex(int x, int y, int z) {
-        return x + (y * bounds) + (z * bounds * bounds);
+        return x + (y * bounds.x) + (z * bounds.x * bounds.y);
     }
     public Voxel GetVoxel (int x, int y, int z) {
         return grid[GetIndex(x, y, z)];
@@ -35,18 +35,20 @@ public class VoxelGrid {
     public float voxelSize = 4f;
 
     public Vector3 GridToWorld(int x, int y, int z) {
-        float halfOffset = (bounds - 1) * 0.5f * VOXEL_SIZE;
+        float halfX = (bounds.x - 1) * 0.5f * VOXEL_SIZE;
+        float halfY = (bounds.y - 1) * 0.5f * VOXEL_SIZE;
+        float halfZ = (bounds.z - 1) * 0.5f * VOXEL_SIZE;
 
         return new Vector3(
-            (x * VOXEL_SIZE) - halfOffset,
-            (y * VOXEL_SIZE) - halfOffset,
-            (z * VOXEL_SIZE) - halfOffset
+            (x * VOXEL_SIZE) - halfX,
+            (y * VOXEL_SIZE) - halfY,
+            (z * VOXEL_SIZE) - halfZ
         );
     }
 
     public bool IsInBounds(int x, int y, int z) {
-        return x >= 0 && x < bounds &&
-               y >= 0 && y < bounds &&
-               z >= 0 && z < bounds;
+        return x >= 0 && x < bounds.x &&
+               y >= 0 && y < bounds.y &&
+               z >= 0 && z < bounds.z;
     }
 }
