@@ -16,7 +16,7 @@ https://github.com/user-attachments/assets/caf6fda7-6a34-4ad2-abd4-099324ad878a
 
 * **Directional State-Space A\*:** Tracks `(position, direction)` tuples in the closed set and node lookup rather than just coordinates, allowing the pathfinder to respect entry/exit directions around staircases.
 * **Architectural Staircase Constraints:** Enforces 2-voxel headroom above stairs, straight-line entry/exit, flat landings between consecutive flights, and collision checks against both carved and in-progress paths so hallways never dead-end into stair side walls.
-* **Custom Data Structures:** Implements a `VoxelGrid`, `DaryHeap`, and bitmask-based doorway tracking (`DoorMask`) for clean modular wall/door spawning.
+* **Custom Data Structures:** Implements a cache-friendly, flattened 1D `VoxelGrid`, a custom `DaryHeap` priority queue, and bitmask-based doorway tracking (`DoorMask`)
 
 ## References
 
